@@ -47,7 +47,7 @@ function showGate(msg){
  function build(){
   if(d.getElementById("qz-gate"))return;
   var g=d.createElement("div");g.id="qz-gate";
-  g.innerHTML='<h1>منصة القدرات — القسم اللفظي — الأستاذ المدرب رامي البليهي</h1><p>اكتب رمز الدخول الخاص بك</p><input id="qz-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"><button id="qz-go" type="button">دخول</button><div id="qz-err"></div>';
+  g.innerHTML='<h1>منصة القدرات — القسم اللفظي — المدرب الأستاذ رامي البليهي</h1><p>اكتب رمز الدخول الخاص بك</p><input id="qz-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"><button id="qz-go" type="button">دخول</button><div id="qz-err"></div>';
   d.body.appendChild(g);
   var inp=g.querySelector("#qz-in"),err=g.querySelector("#qz-err"),btn=g.querySelector("#qz-go");
   if(msg)err.textContent=msg;
