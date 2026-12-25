@@ -5,44 +5,63 @@
 <script src="gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>نسخة PDF — منصة القدرات اللفظي</title>
+<title>نسخة PDF محلولة — منصة القدرات — القسم اللفظي — الأستاذ المدرب رامي البليهي</title>
 <style>*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4efec;color:#251f21;direction:rtl;padding:16px;line-height:1.6}
-.wrap{max-width:720px;margin:0 auto;background:#fff;border-radius:16px;padding:20px 16px 28px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-h1{font-size:24px;margin-bottom:4px}.sub{color:#585254;font-size:14px;margin-bottom:18px}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#fdf8ee 0%,#e6f2ef 100%);min-height:100vh;color:#17332e;direction:rtl;line-height:1.6}
+.brand{background:linear-gradient(135deg,#0f766e 0%,#134e4a 60%,#92400e 130%);color:#fff;text-align:center;padding:20px 16px 18px;box-shadow:0 4px 16px rgba(19,78,74,.35)}
+.brand .bt{font-size:23px;font-weight:900;letter-spacing:.2px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.brand .bs{font-size:13px;opacity:.92;margin-top:2px}
+.main{max-width:760px;margin:0 auto;padding:18px 16px 30px}
+.wrap{background:#fff;border-radius:20px;padding:24px 18px 28px;box-shadow:0 4px 18px rgba(19,78,74,.12)}
+h1{font-size:25px;margin-bottom:4px;color:#134e4a}
+.sub{color:#5b6b67;font-size:14px;margin-bottom:20px}
+h2{font-size:16px;margin:22px 0 10px;color:#92400e}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
-.sec-btn{display:flex;align-items:center;justify-content:center;border:1px solid #eae9ea;background:#fff;border-radius:8px;min-height:52px;font-size:19px;font-weight:700;cursor:pointer;font-family:inherit;color:#251f21;text-decoration:none}
-.sec-btn:hover{border-color:#73a89a}
-.passage{border:1px solid #d8e6e0;background:#f7faf8;border-radius:12px;padding:12px;margin-top:18px}
-.passage .ptag{font-weight:800;color:#4a7a6d;margin-bottom:8px}
+.sec-btn{display:flex;align-items:center;justify-content:center;border:1px solid #d7e5e0;background:#fff;border-radius:12px;min-height:52px;font-size:19px;font-weight:700;cursor:pointer;font-family:inherit;color:#17332e;text-decoration:none;transition:.15s}
+.sec-btn:hover{border-color:#0f766e;background:#e6f2ef;transform:translateY(-2px)}
+.card{display:block;border:1px solid #e3ddd0;border-radius:16px;margin-bottom:14px;overflow:hidden;background:#fff;transition:.15s}
+.card:hover{border-color:#d97706;box-shadow:0 2px 10px rgba(217,119,6,.22)}
+.card .cmain{display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;color:inherit}
+.ico{flex:0 0 52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#e6f2ef}
+.ico.a{background:#fef3c7}
+.card .t{font-size:18px;font-weight:800;color:#134e4a}
+.card .d{font-size:13px;color:#5b6b67}
+.card .go{margin-inline-start:auto;font-size:22px;color:#d97706}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px dashed #e3ddd0;padding:11px;background:#fdf8ee;text-decoration:none;color:#92400e;font-weight:800;font-size:15px}
+.dl:hover{background:#fef3c7}
+.dl small{font-weight:400;color:#8a7a5f}
+.passage{border:1px solid #cfe3dc;background:#f2f8f6;border-radius:14px;padding:12px;margin-top:18px}
+.passage .ptag{font-weight:800;color:#0f766e;margin-bottom:8px}
 .passage img{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:6px}
-.q{border-top:1px solid #eae9ea;padding-top:14px;margin-top:14px}
+.q{border-top:1px solid #e8e2d4;padding-top:14px;margin-top:14px}
 .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;gap:8px;flex-wrap:wrap}
-.qhead .src{color:#585254;font-size:13px;font-weight:600}
-.mark{font-size:13px;font-weight:700}.mark.ok{color:#4a7a6d}.mark.bad{color:#ed313e}
-.q img{display:block;width:100%;height:auto;border:1px solid #eae9ea;border-radius:8px}
+.qhead .src{color:#92400e;font-size:13px;font-weight:700;background:#fef3c7;border-radius:999px;padding:2px 10px}
+.mark{font-size:13px;font-weight:700}.mark.ok{color:#0f766e}.mark.bad{color:#dc2626}
+.q img{display:block;width:100%;height:auto;border:1px solid #e8e2d4;border-radius:10px}
 .opts{display:grid;gap:8px;margin-top:10px}
-.opt{border:1px solid #eae9ea;background:#fff;border-radius:8px;min-height:48px;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit;color:#251f21}
-.opt.sel{background:#73a89a;border-color:#73a89a;color:#fff}
-.opt.ans{background:#73a89a;border-color:#73a89a;color:#fff}
-.opt.miss{background:#ed313e;border-color:#ed313e;color:#fff}
+.opt{border:1px solid #d7e5e0;background:#fff;border-radius:12px;min-height:48px;font-size:20px;font-weight:700;cursor:pointer;font-family:inherit;color:#17332e}
+.opt.sel{background:#0f766e;border-color:#0f766e;color:#fff}
+.opt.ans{background:#0f766e;border-color:#0f766e;color:#fff}
+.opt.miss{background:#dc2626;border-color:#dc2626;color:#fff}
 .opt:disabled{cursor:default;opacity:.55}.opt.ans:disabled,.opt.miss:disabled{opacity:1}
 .actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
-.btn{border:none;border-radius:8px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
-.btn.primary{background:#73a89a;color:#fff}.btn.primary:disabled{background:#c0bebf;cursor:default}
-.btn.ghost{background:#fff;border:1px solid #eae9ea;color:#251f21}
-.hint{color:#585254;font-size:13px;margin-top:8px}
-.score{border-radius:12px;padding:16px;text-align:center;margin:14px 0}
-.score.pass{background:#e4f0ec}.score.fail{background:#fbe9ea}
-.score .v{font-size:26px;font-weight:800}.score .n{color:#585254;font-size:14px}
-.foot{margin-top:22px;color:#585254;font-size:12px;text-align:center}</style>
+.btn{border:none;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.btn.primary{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff}.btn.primary:disabled{background:#c9d4d0;cursor:default}
+.btn.ghost{background:#fff;border:1px solid #d7e5e0;color:#134e4a}
+.hint{color:#5b6b67;font-size:13px;margin-top:8px}
+.score{border-radius:14px;padding:16px;text-align:center;margin:14px 0}
+.score.pass{background:#e6f2ef}.score.fail{background:#fdecec}
+.score .v{font-size:26px;font-weight:900;color:#134e4a}.score .n{color:#5b6b67;font-size:14px}
+.back{margin-top:18px}.back a{color:#0f766e;font-weight:700}
+.foot{margin-top:22px;color:#5b6b67;font-size:12px;text-align:center}</style>
 </head>
 <body>
-<div class="wrap" style="text-align:center;padding-top:36px">
+<header class="brand"><div class="bt">منصة القدرات — القسم اللفظي — الأستاذ المدرب رامي البليهي</div><div class="bs">أقسام مخلوطة · تصحيح فوري · القطعة مع أسئلتها</div></header>
+<div class="main"><div class="wrap">
 <h1>نسخة PDF محلولة</h1>
-<p class="sub">النسخة الكاملة بكل الأسئلة محلولة تُجهَّز مع اكتمال المنصة وتظهر هنا.</p>
-<div class="actions" style="justify-content:center"><a class="btn ghost" href="index.html">الصفحة الرئيسية</a></div>
-</div>
-
+<p class="sub">أسئلة المنصة الحالية محلولة كلها (٣٧٣٨ سؤالاً)، مرتبة بأقسامها الأصلية، والقطعة مع أسئلتها وحرف الإجابة بجانب كل سؤال. مقسمة إلى ٧ أجزاء بمجموع ٥٤٠ صفحة حتى يسهل فتحها وتحميلها. اضغط الجزء لفتحه، أو زر التحميل لحفظه على جهازك.</p>
+<div class="card"><a class="cmain" href="pdf/solved-001-049.pdf" target="_blank" rel="noopener"><div class="ico a"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><div class="t">الجزء ١ — الأقسام الأصلية ١ إلى ٤٩</div><div class="d">٦٤٠ سؤالاً محلولاً · ١٠٦ صفحة</div></div><div class="go">‹</div></a><a class="dl" href="pdf/solved-001-049.pdf" download>تحميل الجزء ١ <small>(١٢.٩ ميجا)</small></a></div><div class="card"><a class="cmain" href="pdf/solved-050-098.pdf" target="_blank" rel="noopener"><div class="ico a"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><div class="t">الجزء ٢ — الأقسام الأصلية ٥٠ إلى ٩٨</div><div class="d">٦٣٤ سؤالاً محلولاً · ٩٦ صفحة</div></div><div class="go">‹</div></a><a class="dl" href="pdf/solved-050-098.pdf" download>تحميل الجزء ٢ <small>(١١.٢ ميجا)</small></a></div><div class="card"><a class="cmain" href="pdf/solved-099-147.pdf" target="_blank" rel="noopener"><div class="ico a"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><div class="t">الجزء ٣ — الأقسام الأصلية ٩٩ إلى ١٤٧</div><div class="d">٦٠٢ سؤالاً محلولاً · ٩٤ صفحة</div></div><div class="go">‹</div></a><a class="dl" href="pdf/solved-099-147.pdf" download>تحميل الجزء ٣ <small>(١٠.٩ ميجا)</small></a></div><div class="card"><a class="cmain" href="pdf/solved-148-196.pdf" target="_blank" rel="noopener"><div class="ico a"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><div class="t">الجزء ٤ — الأقسام الأصلية ١٤٨ إلى ١٩٦</div><div class="d">٥٨١ سؤالاً محلولاً · ٨٣ صفحة</div></div><div class="go">‹</div></a><a class="dl" href="pdf/solved-148-196.pdf" download>تحميل الجزء ٤ <small>(٩.٠ ميجا)</small></a></div><div class="card"><a class="cmain" href="pdf/solved-197-245.pdf" target="_blank" rel="noopener"><div class="ico a"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><div class="t">الجزء ٥ — الأقسام الأصلية ١٩٧ إلى ٢٤٥</div><div class="d">٥٣٦ سؤالاً محلولاً · ٦٥ صفحة</div></div><div class="go">‹</div></a><a class="dl" href="pdf/solved-197-245.pdf" download>تحميل الجزء ٥ <small>(٦.٢ ميجا)</small></a></div><div class="card"><a class="cmain" href="pdf/solved-246-295.pdf" target="_blank" rel="noopener"><div class="ico a"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><div class="t">الجزء ٦ — الأقسام الأصلية ٢٤٦ إلى ٢٩٥</div><div class="d">٥٦٨ سؤالاً محلولاً · ٧١ صفحة</div></div><div class="go">‹</div></a><a class="dl" href="pdf/solved-246-295.pdf" download>تحميل الجزء ٦ <small>(٧.٩ ميجا)</small></a></div><div class="card"><a class="cmain" href="pdf/solved-296-316.pdf" target="_blank" rel="noopener"><div class="ico a"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><div class="t">الجزء ٧ — الأقسام الأصلية ٢٩٦ إلى ٣١٦</div><div class="d">١٧٧ سؤالاً محلولاً · ٢٥ صفحة</div></div><div class="go">‹</div></a><a class="dl" href="pdf/solved-296-316.pdf" download>تحميل الجزء ٧ <small>(٢.٩ ميجا)</small></a></div>
+<p class="back"><a href="index.html">رجوع للرئيسية</a></p>
+</div></div>
 </body>
 </html>

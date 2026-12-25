@@ -4,12 +4,12 @@ var d=document,root=d.documentElement;
 root.classList.add("qz-lock");
 var st=d.createElement("style");
 st.textContent="html.qz-lock body>*:not(#qz-gate){display:none!important}"+
-"html.qz-lock body{background:#f4efec}"+
+"html.qz-lock body{background:#fdf8ee}"+
 "body,body *:not(input){-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}"+
 "#qz-gate{max-width:420px;margin:12vh auto 0;background:#fff;border-radius:16px;padding:28px 20px;text-align:center;direction:rtl;font-family:'Segoe UI',Tahoma,Arial,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)}"+
-"#qz-gate h1{font-size:22px;margin-bottom:8px}#qz-gate p{color:#585254;font-size:14px;margin-bottom:14px}"+
+"#qz-gate{border-top:8px solid #d97706}#qz-gate h1{font-size:21px;line-height:1.5;color:#134e4a;margin-bottom:8px}#qz-gate p{color:#585254;font-size:14px;margin-bottom:14px}"+
 "#qz-gate input{width:100%;font-size:22px;padding:12px;border:1px solid #eae9ea;border-radius:8px;text-align:center;direction:ltr;letter-spacing:2px;text-transform:uppercase;-webkit-user-select:text;user-select:text}"+
-"#qz-gate button{margin-top:12px;width:100%;font-size:18px;font-weight:700;padding:12px;border:0;border-radius:8px;background:#73a89a;color:#fff;cursor:pointer;font-family:inherit}"+
+"#qz-gate button{margin-top:12px;width:100%;font-size:18px;font-weight:700;padding:12px;border:0;border-radius:8px;background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;cursor:pointer;font-family:inherit}"+
 "#qz-err{color:#ed313e;font-size:14px;min-height:20px;margin-top:10px}";
 d.head.appendChild(st);
 ["contextmenu","copy","cut","selectstart","dragstart"].forEach(function(ev){
@@ -47,7 +47,7 @@ function showGate(msg){
  function build(){
   if(d.getElementById("qz-gate"))return;
   var g=d.createElement("div");g.id="qz-gate";
-  g.innerHTML='<h1>منصة القدرات اللفظي</h1><p>اكتب رمز الدخول الخاص بك</p><input id="qz-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"><button id="qz-go" type="button">دخول</button><div id="qz-err"></div>';
+  g.innerHTML='<h1>منصة القدرات — القسم اللفظي — الأستاذ المدرب رامي البليهي</h1><p>اكتب رمز الدخول الخاص بك</p><input id="qz-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"><button id="qz-go" type="button">دخول</button><div id="qz-err"></div>';
   d.body.appendChild(g);
   var inp=g.querySelector("#qz-in"),err=g.querySelector("#qz-err"),btn=g.querySelector("#qz-go");
   if(msg)err.textContent=msg;
