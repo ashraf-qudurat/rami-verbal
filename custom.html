@@ -95,13 +95,13 @@ const FILES=[["ordered-01.html",1,9],["ordered-02.html",10,18],["ordered-03.html
 const AR='٠١٢٣٤٥٦٧٨٩';const toAr=n=>String(n).replace(/\d/g,d=>AR[+d]);
 const LETTERS=['أ','ب','ج','د','ه'];
 const app=document.getElementById('app');
-let BLOCKS=[],QUESTIONS=[],picks=[],graded=false,selCount=65,selType='all',cache={},bFromV='1',bToV='5',bListV='';
+let BLOCKS=[],QUESTIONS=[],picks=[],graded=false,selCount=65,selType='all',cache={},bFromV='1',bToV='20',bListV='';
 function builderHTML(){
- let h='<div class="builder"><h2>أنشئ اختبارك</h2><div class="bsub">من الأقسام التي تريدها: اختر خمسة أقسام كحد أقصى من ١ إلى ٣١٦، وعدد الأسئلة حتى ٦٥ سؤالاً، والمنصة تخلطها لك في اختبار جديد كل مرة.</div>';
+ let h='<div class="builder"><h2>أنشئ اختبارك</h2><div class="bsub">من الأقسام التي تريدها: اختر حتى عشرين قسماً من ١ إلى ٣١٦ كيفما تشاء، والمنصة تخلط لك منها اختباراً من ٦٥ سؤالاً فقط، محاكياً لاختبار القدرات، وبخلط جديد كل مرة.</div>';
  h+='<div class="brow"><label class="blabel">من القسم<input class="binput" id="bFrom" type="number" min="1" max="316" value="'+bFromV+'" oninput="bFromV=this.value"></label>';
  h+='<label class="blabel">إلى القسم<input class="binput" id="bTo" type="number" min="1" max="316" value="'+bToV+'" oninput="bToV=this.value"></label></div>';
  h+='<div class="bfull"><label class="blabel">أو اكتب أقساماً بعينها (اختياري، مثال: 5، 12، 40-60)<input class="binput" id="bList" type="text" value="'+bListV.replace(/"/g,'&quot;')+'" oninput="bListV=this.value" placeholder="اتركها فارغة لاستخدام من–إلى"></label></div>';
- h+='<div class="blabel">عدد أسئلة الاختبار</div><div class="chips2">';
+ h+='<div class="blabel">عدد أسئلة الاختبار: ٦٥ سؤالاً فقط</div>';
  for(const n of [13,26,39,52,65])h+='<button class="chip2'+(selCount===n?' on':'')+'" onclick="setCount('+n+')">'+toAr(n)+' سؤالاً</button>';
  h+='</div><div class="blabel">نوع الأسئلة</div><div class="chips2">';
  for(const [v,t] of [['all','كل الأسئلة'],['passage','استيعاب المقروء (قطع)'],['single','أسئلة منفردة']])h+='<button class="chip2'+(selType===v?' on':'')+'" onclick="setType(\''+v+'\')">'+t+'</button>';
@@ -139,7 +139,7 @@ async function makeTest(){
  const msg=document.getElementById('bMsg');
  const secs=parseSections();
  if(!secs.length){msg.textContent='اختر قسماً واحداً على الأقل من ١ إلى ٣١٦.';return;}
- if(secs.length>5){msg.textContent='اختر خمسة أقسام كحد أقصى، حتى لا يتعدى اختبارك ٦٥ سؤالاً.';return;}
+ if(secs.length>20){msg.textContent='اختر عشرين قسماً كحد أقصى، واختبارك ٦٥ سؤالاً فقط.';return;}
  msg.textContent='جارٍ إنشاء اختبارك المخلوط…';
  try{
   const need=FILES.filter(f=>secs.some(s=>s>=f[1]&&s<=f[2]));
