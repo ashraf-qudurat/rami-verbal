@@ -79,3 +79,31 @@ function showGate(msg){
  }catch(e){showGate("تعذر التحقق، تأكد من الاتصال بالإنترنت وحاول مرة أخرى");}
 })();
 })();
+
+/* قوائم منسدلة: كل ٥٠ اختباراً */
+(function(){
+function init(){
+ var rows=[].slice.call(document.querySelectorAll('.test-row'));
+ if(rows.length<=50)return;
+ var wrap=document.querySelector('.wrap');if(!wrap)return;
+ var css=document.createElement('style');
+ css.textContent="details.drop50{margin:14px 0;border:2px solid #99d5cc;border-radius:16px;overflow:hidden;background:#fff}details.drop50 summary{cursor:pointer;list-style:none;background:linear-gradient(90deg,#134e4a,#0f766e);color:#fff;font-weight:900;font-size:18px;padding:14px 18px;border-right:6px solid #d97706}details.drop50 summary::-webkit-details-marker{display:none}details.drop50 summary:after{content:'▾';float:left}details.drop50[open] summary:after{content:'▴'}details.drop50 .test-list{padding:8px}";
+ document.head.appendChild(css);
+ var first=document.querySelector('.range-banner');
+ for(var i=0;i<rows.length;i+=50){
+  var chunk=rows.slice(i,i+50);
+  var d=document.createElement('details');d.className='drop50';if(i===0)d.open=true;
+  var a=chunk[0].querySelector('.tn'),b=chunk[chunk.length-1].querySelector('.tn');
+  var s=document.createElement('summary');
+  s.textContent='الاختبارات '+(a?a.textContent:i+1)+' - '+(b?b.textContent:i+chunk.length)+'  ('+chunk.length+' اختباراً)';
+  d.appendChild(s);
+  var list=document.createElement('div');list.className='test-list';
+  chunk.forEach(function(r){list.appendChild(r);});
+  d.appendChild(list);
+  wrap.insertBefore(d,first);
+ }
+ [].slice.call(document.querySelectorAll('.range-banner')).forEach(function(e){e.remove();});
+ [].slice.call(wrap.querySelectorAll(':scope > .test-list')).forEach(function(e){if(!e.children.length)e.remove();});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
